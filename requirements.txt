@@ -5,3 +5,4 @@ Flask-WTF
 Flask-Limiter
 python-dotenv
 pytest
+psycopg2-binary

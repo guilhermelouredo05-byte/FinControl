@@ -785,17 +785,17 @@ dialog h3 { margin-bottom: 1.1rem; font-size: 1.15rem; font-weight: 700; letter-
   }
   .lateral .marca, .lateral-rodape { display: none; }
 
-  .menu { display: grid; grid-template-columns: repeat(5, 1fr); flex: 1; gap: 0; }
+  .menu { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); flex: 1; gap: 0; }
   .menu-link {
     flex-direction: column;
     justify-content: center;
     gap: 0.15rem;
     min-height: 52px;
     padding: 0.4rem 0.1rem;
-    font-size: 0.68rem;
+    font-size: 0.62rem; line-height: 1.1;
     text-align: center;
   }
-  .menu-link span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-link span { max-width: 100%; overflow: hidden; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 
   .conteudo { padding: 1.25rem 1rem calc(var(--altura-menu) + 5.5rem + env(safe-area-inset-bottom, 0px)); }
 
@@ -897,7 +897,7 @@ dialog h3 { margin-bottom: 1.1rem; font-size: 1.15rem; font-weight: 700; letter-
 }
 
 @media (max-width: 380px) {
-  .menu-link { font-size: 0.62rem; }
+  .menu-link { font-size: 0.58rem; }
   .form-linha { flex-direction: column; }
   .form-linha .btn { width: 100%; }
 }

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crie sua conta no FinControl.">
+  <title>Criar conta · FinControl</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body class="pagina-auth">
+
+  <main class="auth">
+
+    <section class="auth-lateral" aria-hidden="true">
+      <div class="marca marca-clara">
+        <span class="marca-logo">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+        </span>
+        <span class="marca-nome">FinControl</span>
+      </div>
+      <h2>Comece a controlar <br>seu dinheiro hoje.</h2>
+      <ul class="auth-beneficios">
+        <li>Cadastro rápido, sem cartão de crédito</li>
+        <li>Seus dados protegidos por senha criptografada</li>
+        <li>Alterne entre perfil pessoal e empresarial quando quiser</li>
+      </ul>
+    </section>
+
+    <section class="auth-area">
+
+      <form id="form-cadastro" class="auth-form" novalidate>
+
+        <div class="marca marca-mobile">
+          <span class="marca-logo">
+            <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+          </span>
+          <span class="marca-nome">FinControl</span>
+        </div>
+
+        <h1>Criar conta</h1>
+        <p class="auth-sub">Leva menos de um minuto.</p>
+
+        <div id="erro-form" class="alerta alerta-erro" role="alert" hidden></div>
+
+        <label class="campo">
+          <span>Nome</span>
+          <input type="text" id="nome" name="nome" autocomplete="name"
+                 maxlength="100" required autofocus>
+        </label>
+
+        <label class="campo">
+          <span>E-mail</span>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 placeholder="voce@exemplo.com" maxlength="254" required>
+        </label>
+
+        <fieldset class="perfil-opcoes">
+          <legend>Como você vai usar?</legend>
+
+          <label class="opcao-card">
+            <input type="radio" name="perfil" value="pessoal" checked>
+            <span class="opcao-titulo">Pessoal</span>
+            <span class="opcao-desc">Salário, contas da casa, lazer</span>
+          </label>
+
+          <label class="opcao-card">
+            <input type="radio" name="perfil" value="empresarial">
+            <span class="opcao-titulo">Empresarial</span>
+            <span class="opcao-desc">Vendas, fornecedores, impostos</span>
+          </label>
+        </fieldset>
+        <p class="dica">Você poderá alternar entre os dois depois, cada um com seu próprio caixa.</p>
+
+        <label class="campo">
+          <span>Senha</span>
+          <div class="campo-senha">
+            <input type="password" id="senha" name="senha"
+                   autocomplete="new-password" maxlength="128" required
+                   aria-describedby="senha-dica">
+            <button type="button" class="btn-texto" data-alternar-senha="senha"
+                    aria-label="Mostrar senha">Mostrar</button>
+          </div>
+          <small class="dica" id="senha-dica">
+            Mínimo de 12 caracteres. <span id="senha-contador">0/12</span>
+          </small>
+        </label>
+
+        <label class="campo">
+          <span>Confirmar senha</span>
+          <input type="password" id="confirmar" name="confirmar"
+                 autocomplete="new-password" maxlength="128" required>
+        </label>
+
+        <button type="submit" class="btn btn-primario btn-bloco" id="btn-enviar">Criar conta</button>
+
+        <p class="auth-troca">Já tem conta? <a href="/login">Entrar</a></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <noscript>
+    <p class="alerta alerta-erro">Ative o JavaScript do navegador para usar o FinControl.</p>
+  </noscript>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

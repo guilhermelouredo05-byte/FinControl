@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Painel · FinControl</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body class="pagina-app" data-perfil="pessoal">
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="app">
+
+    <!-- ============ MENU LATERAL ============ -->
+    <aside class="lateral">
+
+      <div class="marca">
+        <span class="marca-logo">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+        </span>
+        <span class="marca-nome">FinControl</span>
+      </div>
+
+      <nav class="menu" aria-label="Menu principal">
+        <a class="menu-link" href="#painel" data-view="painel">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Painel</span>
+        </a>
+        <a class="menu-link" href="#movimentacoes" data-view="movimentacoes">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"/></svg>
+          <span>Movimentações</span>
+        </a>
+        <a class="menu-link" href="#fundos" data-view="fundos">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+          <span>Fundos</span>
+        </a>
+        <a class="menu-link" href="#categorias" data-view="categorias">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+          <span>Categorias</span>
+        </a>
+        <a class="menu-link" href="#relatorios" data-view="relatorios">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-6M2 20h20"/></svg>
+          <span>Relatórios</span>
+        </a>
+        <a class="menu-link" href="/funcionarios" id="menu-funcionarios">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.2c2.6.3 4.7 1.8 5.5 4.3"/></svg>
+          <span>Funcionários</span>
+        </a>
+      </nav>
+
+      <div class="lateral-rodape">
+        <div class="usuario">
+          <span class="avatar" id="avatar" aria-hidden="true">?</span>
+          <div class="usuario-dados">
+            <span class="usuario-saudacao" id="usuario-saudacao"></span>
+            <strong id="usuario-nome">Carregando…</strong>
+            <small id="usuario-email"></small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-contorno btn-bloco js-sair">Sair</button>
+      </div>
+
+    </aside>
+
+    <!-- ============ CONTEÚDO ============ -->
+    <main class="conteudo" id="conteudo" tabindex="-1">
+
+      <header class="topo">
+        <div>
+          <p class="topo-saudacao" id="topo-saudacao"></p>
+          <p class="topo-sobre" id="topo-sobre">Perfil pessoal</p>
+          <h1 id="titulo-pagina">Painel</h1>
+        </div>
+
+        <div class="topo-acoes">
+          <div class="alternador" role="group" aria-label="Perfil em uso">
+            <button type="button" class="alternador-btn" data-perfil="pessoal" aria-pressed="true">Pessoal</button>
+            <button type="button" class="alternador-btn" data-perfil="empresarial" aria-pressed="false">Empresarial</button>
+          </div>
+          <button type="button" class="btn btn-primario" id="btn-nova">+ Nova movimentação</button>
+          <button type="button" class="btn btn-contorno so-mobile js-sair">Sair</button>
+        </div>
+      </header>
+
+      <!-- ---------- PAINEL ---------- -->
+      <section class="view" id="view-painel" aria-label="Painel financeiro" hidden>
+
+        <div class="filtro-periodo">
+          <label class="campo campo-inline">
+            <span>Mês</span>
+            <select id="dash-mes"></select>
+          </label>
+          <label class="campo campo-inline">
+            <span>Ano</span>
+            <select id="dash-ano"></select>
+          </label>
+        </div>
+
+        <div class="cards">
+          <article class="card-resumo">
+            <p class="card-rotulo">Saldo atual</p>
+            <p class="card-valor" id="card-saldo">—</p>
+            <p class="card-nota">Tudo que entrou menos tudo que saiu</p>
+          </article>
+
+          <article class="card-resumo card-receita">
+            <p class="card-rotulo">Receitas do mês</p>
+            <p class="card-valor" id="card-receitas">—</p>
+          </article>
+
+          <article class="card-resumo card-despesa">
+            <p class="card-rotulo">Despesas do mês</p>
+            <p class="card-valor" id="card-despesas">—</p>
+          </article>
+
+          <article class="card-resumo">
+            <p class="card-rotulo" id="card-pct-rotulo">Economia do mês</p>
+            <p class="card-valor" id="card-pct">—</p>
+            <p class="card-nota" id="card-resultado"></p>
+          </article>
+        </div>
+
+        <div class="grade-2">
+          <article class="caixa">
+            <h2>Despesas por categoria</h2>
+            <div id="dash-categorias" class="barras"></div>
+          </article>
+
+          <article class="caixa">
+            <div class="caixa-cabecalho">
+              <h2>Últimas movimentações</h2>
+              <a href="#movimentacoes">Ver todas</a>
+            </div>
+            <ul id="dash-ultimas" class="lista-mov"></ul>
+          </article>
+        </div>
+
+      </section>
+
+      <!-- ---------- MOVIMENTAÇÕES ---------- -->
+      <section class="view" id="view-movimentacoes" aria-label="Movimentações" hidden>
+
+        <article class="caixa">
+          <h2 id="mov-form-titulo">Nova movimentação</h2>
+
+          <form id="form-mov" novalidate>
+
+            <div id="mov-erro" class="alerta alerta-erro" role="alert" hidden></div>
+
+            <div class="grade-form">
+
+              <fieldset class="segmento">
+                <legend class="sr-only">Tipo da movimentação</legend>
+                <label class="segmento-opcao segmento-despesa">
+                  <input type="radio" name="tipo" value="despesa" checked>
+                  <span>Despesa</span>
+                </label>
+                <label class="segmento-opcao segmento-receita">
+                  <input type="radio" name="tipo" value="receita">
+                  <span>Receita</span>
+                </label>
+              </fieldset>
+
+              <label class="campo campo-largo">
+                <span>Descrição</span>
+                <input type="text" id="mov-descricao" maxlength="120" autocomplete="off" required>
+              </label>
+
+              <label class="campo">
+                <span>Valor (R$)</span>
+                <input type="text" id="mov-valor" inputmode="decimal" placeholder="0,00" autocomplete="off" required>
+              </label>
+
+              <label class="campo">
+                <span>Categoria</span>
+                <select id="mov-categoria" required></select>
+              </label>
+
+              <label class="campo">
+                <span id="mov-forma-rotulo">Forma de pagamento</span>
+                <select id="mov-forma" required>
+                  <option value="">Escolha…</option>
+                  <option value="pix">Pix</option>
+                  <option value="cartao">Cartão</option>
+                  <option value="dinheiro">Dinheiro</option>
+                </select>
+              </label>
+
+              <label class="campo">
+                <span>Data</span>
+                <input type="date" id="mov-data" required>
+              </label>
+
+            </div>
+
+            <div class="acoes-form">
+              <button type="submit" class="btn btn-primario" id="mov-salvar">Salvar movimentação</button>
+              <button type="button" class="btn btn-contorno" id="mov-cancelar" hidden>Cancelar edição</button>
+            </div>
+
+          </form>
+        </article>
+
+        <article class="caixa">
+
+          <div class="caixa-cabecalho">
+            <h2>Histórico</h2>
+            <a class="btn btn-contorno btn-pequeno" id="mov-exportar" href="/api/movimentacoes/exportar">Exportar CSV</a>
+          </div>
+
+          <form class="filtros" id="form-filtros" novalidate>
+            <label class="campo campo-inline">
+              <span>Mês</span>
+              <select id="fil-mes"></select>
+            </label>
+            <label class="campo campo-inline">
+              <span>Ano</span>
+              <select id="fil-ano"></select>
+            </label>
+            <label class="campo campo-inline">
+              <span>Tipo</span>
+              <select id="fil-tipo">
+                <option value="">Todos</option>
+                <option value="receita">Receitas</option>
+                <option value="despesa">Despesas</option>
+              </select>
+            </label>
+            <label class="campo campo-inline">
+              <span>Categoria</span>
+              <select id="fil-categoria"></select>
+            </label>
+            <label class="campo campo-inline">
+              <span>Pagamento</span>
+              <select id="fil-forma">
+                <option value="">Todos</option>
+                <option value="pix">Pix</option>
+                <option value="cartao">Cartão</option>
+                <option value="dinheiro">Dinheiro</option>
+                <option value="nao_informado">Não informado</option>
+              </select>
+            </label>
+            <label class="campo campo-inline campo-busca">
+              <span>Buscar</span>
+              <input type="search" id="fil-busca" maxlength="60" placeholder="Descrição…" autocomplete="off">
+            </label>
+            <button type="button" class="btn-texto" id="fil-limpar">Limpar filtros</button>
+          </form>
+
+          <p class="resumo-filtro" id="mov-resumo" aria-live="polite"></p>
+
+          <div class="tabela-rolagem">
+            <table class="tabela tabela-movimentacoes">
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Descrição</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Pagamento</th>
+                  <th scope="col" class="direita">Valor</th>
+                  <th scope="col" class="direita">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="mov-corpo"></tbody>
+            </table>
+          </div>
+
+          <p class="vazio" id="mov-vazio" hidden>Nenhuma movimentação encontrada.</p>
+
+        </article>
+
+      </section>
+
+      <!-- ---------- FUNDOS ---------- -->
+      <section class="view" id="view-fundos" aria-label="Fundos" hidden>
+
+        <p class="intro">Fundos são os “potinhos” do dinheiro que você guarda: reserva de emergência, viagem, reforma… Crie um fundo e vá guardando valores nele. O saldo do Painel não muda: aqui você acompanha só o que já separou.</p>
+
+        <div class="grade-2">
+
+          <article class="card-resumo">
+            <p class="card-rotulo">Total guardado</p>
+            <p class="card-valor" id="fundos-total">—</p>
+            <p class="card-nota" id="fundos-nota"></p>
+          </article>
+
+          <article class="caixa">
+            <h2>Novo fundo</h2>
+            <form class="form-linha" id="form-fundo" novalidate>
+              <input type="text" id="fundo-nome" maxlength="60" placeholder="Ex.: Reserva de emergência" aria-label="Nome do novo fundo" autocomplete="off">
+              <button type="submit" class="btn btn-primario" id="fundo-criar">Criar fundo</button>
+            </form>
+            <div id="fundo-erro" class="alerta alerta-erro" role="alert" hidden></div>
+          </article>
+
+        </div>
+
+        <div class="fundos-lista" id="fundos-lista"></div>
+
+        <p class="vazio" id="fundos-vazio" hidden>Nenhum fundo ainda. Crie o primeiro acima, por exemplo “Reserva de emergência”.</p>
+
+      </section>
+
+      <!-- ---------- CATEGORIAS ---------- -->
+      <section class="view" id="view-categorias" aria-label="Categorias" hidden>
+
+        <p class="intro">Crie categorias do seu jeito. Uma categoria em uso não pode ser excluída, mas pode ser renomeada: os lançamentos antigos acompanham o novo nome.</p>
+
+        <div class="grade-2">
+
+          <article class="caixa">
+            <h2>Categorias de despesa</h2>
+            <form class="form-linha form-categoria" data-tipo="despesa" novalidate>
+              <input type="text" maxlength="60" placeholder="Nova categoria de despesa" aria-label="Nome da nova categoria de despesa" autocomplete="off">
+              <button type="submit" class="btn btn-primario">Adicionar</button>
+            </form>
+            <ul class="lista-cat" id="cat-lista-despesa"></ul>
+          </article>
+
+          <article class="caixa">
+            <h2>Categorias de receita</h2>
+            <form class="form-linha form-categoria" data-tipo="receita" novalidate>
+              <input type="text" maxlength="60" placeholder="Nova categoria de receita" aria-label="Nome da nova categoria de receita" autocomplete="off">
+              <button type="submit" class="btn btn-primario">Adicionar</button>
+            </form>
+            <ul class="lista-cat" id="cat-lista-receita"></ul>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ---------- RELATÓRIOS ---------- -->
+      <section class="view" id="view-relatorios" aria-label="Relatórios" hidden>
+
+        <div class="filtro-periodo">
+          <label class="campo campo-inline">
+            <span>Mês</span>
+            <select id="rel-mes"></select>
+          </label>
+          <label class="campo campo-inline">
+            <span>Ano</span>
+            <select id="rel-ano"></select>
+          </label>
+        </div>
+
+        <div class="cards cards-3">
+          <article class="card-resumo card-receita">
+            <p class="card-rotulo">Receitas</p>
+            <p class="card-valor" id="rel-receitas">—</p>
+          </article>
+          <article class="card-resumo card-despesa">
+            <p class="card-rotulo">Despesas</p>
+            <p class="card-valor" id="rel-despesas">—</p>
+          </article>
+          <article class="card-resumo">
+            <p class="card-rotulo">Resultado</p>
+            <p class="card-valor" id="rel-resultado">—</p>
+            <p class="card-nota" id="rel-percentual"></p>
+          </article>
+        </div>
+
+        <article class="caixa">
+          <div class="caixa-cabecalho">
+            <h2 id="rel-grafico-titulo">Receitas × despesas por mês</h2>
+            <div class="legenda" aria-hidden="true">
+              <span class="legenda-item"><i class="ponto ponto-receita"></i>Receitas</span>
+              <span class="legenda-item"><i class="ponto ponto-despesa"></i>Despesas</span>
+            </div>
+          </div>
+          <div class="grafico" id="rel-grafico" role="img" aria-label="Gráfico de receitas e despesas por mês"></div>
+        </article>
+
+        <div class="grade-2">
+          <article class="caixa">
+            <h2>Despesas por categoria</h2>
+            <div id="rel-cat-despesas" class="barras"></div>
+          </article>
+          <article class="caixa">
+            <h2>Receitas por categoria</h2>
+            <div id="rel-cat-receitas" class="barras"></div>
+          </article>
+        </div>
+
+        <article class="caixa">
+          <h2 id="rel-historico-titulo">Histórico mensal</h2>
+          <div class="tabela-rolagem">
+            <table class="tabela tabela-simples">
+              <thead>
+                <tr>
+                  <th scope="col">Mês</th>
+                  <th scope="col" class="direita">Receitas</th>
+                  <th scope="col" class="direita">Despesas</th>
+                  <th scope="col" class="direita">Resultado</th>
+                </tr>
+              </thead>
+              <tbody id="rel-historico"></tbody>
+            </table>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Janela para renomear categoria -->
+  <dialog id="dlg-renomear" aria-labelledby="dlg-titulo">
+    <form id="form-renomear" novalidate>
+      <h3 id="dlg-titulo">Renomear categoria</h3>
+      <div id="dlg-erro" class="alerta alerta-erro" role="alert" hidden></div>
+      <label class="campo">
+        <span>Novo nome</span>
+        <input type="text" id="dlg-nome" maxlength="60" autocomplete="off" required>
+      </label>
+      <div class="acoes-form">
+        <button type="button" class="btn btn-contorno" id="dlg-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <p class="alerta alerta-erro">Ative o JavaScript do navegador para usar o FinControl.</p>
+  </noscript>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/categorias.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/movimentacoes.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/fundos.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/relatorios.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/painel.js') }}"></script>
+</body>
+</html>

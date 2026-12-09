@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Esqueci minha senha · FinControl</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body class="pagina-auth">
+
+  <main class="auth">
+
+    <section class="auth-lateral" aria-hidden="true">
+      <div class="marca marca-clara">
+        <span class="marca-logo">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+        </span>
+        <span class="marca-nome">FinControl</span>
+      </div>
+      <h2>Vamos recuperar <br>o seu acesso.</h2>
+      <ul class="auth-beneficios">
+        <li>Você recebe um link por e-mail</li>
+        <li>O link vale por {{ minutos }} minutos e só funciona uma vez</li>
+        <li>Sua senha atual continua valendo até você criar a nova</li>
+      </ul>
+    </section>
+
+    <section class="auth-area">
+
+      <form id="form-esqueci" class="auth-form" novalidate>
+
+        <div class="marca marca-mobile">
+          <span class="marca-logo">
+            <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+          </span>
+          <span class="marca-nome">FinControl</span>
+        </div>
+
+        <h1>Esqueci minha senha</h1>
+        <p class="auth-sub">Digite o e-mail da sua conta e enviaremos um link para você criar uma nova senha.</p>
+
+        <div id="erro-form" class="alerta alerta-erro" role="alert" hidden></div>
+        <div id="aviso-form" class="alerta alerta-ok" role="status" hidden></div>
+
+        <label class="campo">
+          <span>E-mail</span>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 placeholder="voce@exemplo.com" maxlength="254" required autofocus>
+        </label>
+
+        <button type="submit" class="btn btn-primario btn-bloco" id="btn-enviar">Enviar link</button>
+
+        <p class="auth-troca">Lembrou a senha? <a href="/login">Voltar para o login</a></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <noscript>
+    <p class="alerta alerta-erro">Ative o JavaScript do navegador para usar o FinControl.</p>
+  </noscript>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

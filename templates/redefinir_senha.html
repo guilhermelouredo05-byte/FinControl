@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Criar nova senha · FinControl</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body class="pagina-auth">
+
+  <main class="auth">
+
+    <section class="auth-lateral" aria-hidden="true">
+      <div class="marca marca-clara">
+        <span class="marca-logo">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+        </span>
+        <span class="marca-nome">FinControl</span>
+      </div>
+      <h2>Quase lá. <br>Escolha uma senha nova.</h2>
+      <ul class="auth-beneficios">
+        <li>Use pelo menos 12 caracteres</li>
+        <li>Misture letras, números e símbolos</li>
+        <li>Não repita senhas de outros sites</li>
+      </ul>
+    </section>
+
+    <section class="auth-area">
+
+      {% if token_valido %}
+
+      <form id="form-redefinir" class="auth-form" data-token="{{ token }}" novalidate>
+
+        <div class="marca marca-mobile">
+          <span class="marca-logo">
+            <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+          </span>
+          <span class="marca-nome">FinControl</span>
+        </div>
+
+        <h1>Criar nova senha</h1>
+        <p class="auth-sub">Escolha a senha que você vai usar daqui para frente.</p>
+
+        <div id="erro-form" class="alerta alerta-erro" role="alert" hidden></div>
+
+        <label class="campo">
+          <span>Nova senha</span>
+          <div class="campo-senha">
+            <input type="password" id="senha" name="senha"
+                   autocomplete="new-password" maxlength="128" required autofocus
+                   aria-describedby="senha-dica">
+            <button type="button" class="btn-texto" data-alternar-senha="senha"
+                    aria-label="Mostrar senha">Mostrar</button>
+          </div>
+          <small class="dica" id="senha-dica">
+            Mínimo de 12 caracteres. <span id="senha-contador">0/12</span>
+          </small>
+        </label>
+
+        <label class="campo">
+          <span>Confirmar nova senha</span>
+          <input type="password" id="confirmar" name="confirmar"
+                 autocomplete="new-password" maxlength="128" required>
+        </label>
+
+        <button type="submit" class="btn btn-primario btn-bloco" id="btn-enviar">Salvar nova senha</button>
+
+        <p class="auth-troca"><a href="/login">Voltar para o login</a></p>
+
+      </form>
+
+      <div id="redefinir-sucesso" class="auth-form" role="status" hidden>
+        <h1>Senha alterada</h1>
+        <p class="auth-sub">Pronto! Agora é só entrar com a sua nova senha.</p>
+        <a class="btn btn-primario btn-bloco" href="/login">Ir para o login</a>
+      </div>
+
+      {% else %}
+
+      <div class="auth-form">
+
+        <div class="marca marca-mobile">
+          <span class="marca-logo">
+            <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+          </span>
+          <span class="marca-nome">FinControl</span>
+        </div>
+
+        <h1>Link inválido</h1>
+        <p class="auth-sub">Este link expirou ou já foi usado. Peça um novo para continuar.</p>
+        <a class="btn btn-primario btn-bloco" href="/esqueci-senha">Pedir um novo link</a>
+        <p class="auth-troca"><a href="/login">Voltar para o login</a></p>
+
+      </div>
+
+      {% endif %}
+
+    </section>
+
+  </main>
+
+  <noscript>
+    <p class="alerta alerta-erro">Ative o JavaScript do navegador para usar o FinControl.</p>
+  </noscript>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FinControl: controle financeiro pessoal e empresarial.">
+  <title>Entrar · FinControl</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body class="pagina-auth">
+
+  <main class="auth">
+
+    <section class="auth-lateral" aria-hidden="true">
+      <div class="marca marca-clara">
+        <span class="marca-logo">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+        </span>
+        <span class="marca-nome">FinControl</span>
+      </div>
+      <h2>Suas finanças, <br>em um só lugar.</h2>
+      <ul class="auth-beneficios">
+        <li>Receitas e despesas organizadas por categoria</li>
+        <li>Perfil pessoal e empresarial, com caixas separados</li>
+        <li>Gráficos e relatórios mês a mês</li>
+      </ul>
+    </section>
+
+    <section class="auth-area">
+
+      <form id="form-login" class="auth-form" novalidate>
+
+        <div class="marca marca-mobile">
+          <span class="marca-logo">
+            <svg class="icone" viewBox="0 0 24 24"><path d="M4 16l5-5 4 4 7-8"/></svg>
+          </span>
+          <span class="marca-nome">FinControl</span>
+        </div>
+
+        <h1>Entrar</h1>
+        <p class="auth-sub">Acesse sua conta para continuar.</p>
+
+        <div id="erro-form" class="alerta alerta-erro" role="alert" hidden></div>
+
+        <label class="campo">
+          <span>E-mail</span>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 placeholder="voce@exemplo.com" maxlength="254" required autofocus>
+        </label>
+
+        <label class="campo">
+          <span>Senha</span>
+          <div class="campo-senha">
+            <input type="password" id="senha" name="senha"
+                   autocomplete="current-password" maxlength="128" required>
+            <button type="button" class="btn-texto" data-alternar-senha="senha"
+                    aria-label="Mostrar senha">Mostrar</button>
+          </div>
+        </label>
+
+        <!-- Só aparece depois de uma tentativa com senha errada (veja auth.js) -->
+        <p class="auth-esqueci" id="esqueci-senha" hidden>
+          <a href="/esqueci-senha">Esqueci minha senha</a>
+        </p>
+
+        <button type="submit" class="btn btn-primario btn-bloco" id="btn-enviar">Entrar</button>
+
+        <p class="auth-troca">Ainda não tem conta? <a href="/cadastro">Criar conta</a></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <noscript>
+    <p class="alerta alerta-erro">Ative o JavaScript do navegador para usar o FinControl.</p>
+  </noscript>
+
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>
